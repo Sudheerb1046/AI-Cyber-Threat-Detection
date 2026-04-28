@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Cyber Threat Detection</title>
+</head>
+<body>
+
+    <h1>AI-Based Cybersecurity Threat Detection</h1>
+
+    <form method="POST">
+        <input type="number" name="duration" placeholder="Duration" required><br><br>
+
+        <select name="protocol_type" required>
+            <option value="">Select Protocol</option>
+            <option value="1">TCP</option>
+            <option value="2">UDP</option>
+            <option value="3">ICMP</option>
+        </select><br><br>
+
+        <input type="number" name="src_bytes" placeholder="Source Bytes" required><br><br>
+        <input type="number" name="dst_bytes" placeholder="Destination Bytes" required><br><br>
+        <input type="number" name="count" placeholder="Connection Count" required><br><br>
+
+        <button type="submit">Detect Threat</button>
+    </form>
+
+    {% if prediction %}
+        {% if prediction == "normal" %}
+            <h2 style="color:green;">Prediction: SAFE ✅</h2>
+        {% elif prediction == "attack" %}
+            <h2 style="color:red;">Prediction: THREAT ⚠️</h2>
+        {% endif %}
+    {% endif %}
+
+</body>
+</html>
